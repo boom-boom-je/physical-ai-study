@@ -95,3 +95,43 @@ print("가중치 개수:", total)
 
 
 # ① 학습 전 손실
+loss_fn = nn.CrossEntropyLoss()
+pre_loss, correct = 0, 0
+pre_loss += loss_fn(logits, y).item()
+print("학습 전 손실:", pre_loss)
+
+# ② 옵티마이저
+learning_rate = 1e-3
+optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)
+
+# ③ 한 에폭 학습
+model.train()
+for i, (X, y) in enumerate(train_dataloader):
+    # (A) GPU로 옮기기
+    X = X.to(device)
+    y = y.to(device)
+
+    # (B) 학습 5단계
+    pred = model(X)
+    loss = loss_fn(pred, y)
+    loss.backward()
+    optimizer.step()
+    optimizer.zero_grad()
+
+    # (C) 100묶음마다 출력
+    if i % 100 == 0:
+        print(i, round(loss.item(), 4))
+
+# ④ 학습 후 정확도
+# 테스트 묶음 하나 꺼내기
+X, y = next(iter(test_dataloader))
+
+# GPU로 옮기기
+X = X.to(device)
+y = y.to(device)
+
+# 점수 → 예측 번호 → 맞힌 비율
+test_logits = model(X)
+test_pred = test_logits.argmax(dim=1)
+test_acc = (test_pred == y).float().mean().item()
+print("학습 후 정확도(%):", test_acc * 100)

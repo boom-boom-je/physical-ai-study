@@ -1,0 +1,50 @@
+학습용 데이터 셋의 크기: 60000
+테스트용 데이터 셋의 크기: 10000
+사진의 타입: <class 'torchvision.tv_tensors._image.Image'>
+사진의 모양: torch.Size([1, 28, 28])
+사진의 자료형: torch.float32
+사진의 최소/최대: tensor(0.) tensor(1.)
+Ankle boot
+사진 묶음, 정답 묶음의 크기: 938
+사진 묶음, 정답 묶음의 모양: torch.Size([64, 1, 28, 28]) torch.Size([64])
+마지막 묶음 장 수: 32
+NeuralNetwork(
+  (flatten): Flatten(start_dim=1, end_dim=-1)
+  (linear_relu_stack): Sequential(
+    (0): Linear(in_features=784, out_features=512, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=512, out_features=512, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=512, out_features=10, bias=True)
+  )
+)
+모델 X의 출력 모양: torch.Size([64, 10])
+모델 X의 예측: tensor([2, 3, 3, 3, 3, 3, 3, 3, 3, 3], device='cuda:0')
+모델 X의 정답: tensor([5, 1, 6, 5, 9, 3, 4, 9, 8, 8], device='cuda:0')
+학습 전 정확도(%): 12.5
+가중치 개수: 669706
+학습 전 손실: 2.2945055961608887
+Test Error: 
+ Accuracy: 45.1%, Avg loss: 2.157984 
+
+에폭 1: 학습 손실 2.235 | 테스트 손실 2.158 | 정확도 45.1%
+Test Error: 
+ Accuracy: 56.3%, Avg loss: 1.887547 
+
+에폭 2: 학습 손실 2.037 | 테스트 손실 1.888 | 정확도 56.3%
+Test Error: 
+ Accuracy: 60.1%, Avg loss: 1.509023 
+
+에폭 3: 학습 손실 1.693 | 테스트 손실 1.509 | 정확도 60.1%
+Test Error: 
+ Accuracy: 63.0%, Avg loss: 1.239541 
+
+에폭 4: 학습 손실 1.358 | 테스트 손실 1.240 | 정확도 63.0%
+Test Error: 
+ Accuracy: 64.8%, Avg loss: 1.075412 
+
+에폭 5: 학습 손실 1.143 | 테스트 손실 1.075 | 정확도 64.8%
+Test Error: 
+ Accuracy: 64.8%, Avg loss: 1.075412 
+
+불러온 모델 정확도(%): 64.79

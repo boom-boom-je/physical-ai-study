@@ -1,0 +1,110 @@
+학습용 데이터 셋의 크기: 60000
+테스트용 데이터 셋의 크기: 10000
+사진의 타입: <class 'torchvision.tv_tensors._image.Image'>
+사진의 모양: torch.Size([1, 28, 28])
+사진의 자료형: torch.float32
+사진의 최소/최대: tensor(0.) tensor(1.)
+Ankle boot
+사진 묶음, 정답 묶음의 크기: 938
+사진 묶음, 정답 묶음의 모양: torch.Size([64, 1, 28, 28]) torch.Size([64])
+마지막 묶음 장 수: 32
+NeuralNetwork(
+  (flatten): Flatten(start_dim=1, end_dim=-1)
+  (linear_relu_stack): Sequential(
+    (0): Linear(in_features=784, out_features=512, bias=True)
+    (1): ReLU()
+    (2): Linear(in_features=512, out_features=512, bias=True)
+    (3): ReLU()
+    (4): Linear(in_features=512, out_features=10, bias=True)
+  )
+)
+모델 X의 출력 모양: torch.Size([64, 10])
+모델 X의 예측: tensor([3, 3, 3, 3, 3, 3, 9, 3, 3, 3], device='cuda:0')
+모델 X의 정답: tensor([2, 3, 6, 7, 6, 0, 5, 1, 9, 3], device='cuda:0')
+학습 전 정확도(%): 12.5
+가중치 개수: 669706
+학습 전 손실: 2.30531644821167
+Test Error: 
+ Accuracy: 81.1%, Avg loss: 0.510868 
+
+에폭 1: 학습 손실 0.654 | 테스트 손실 0.511 | 정확도 81.1%
+Test Error: 
+ Accuracy: 85.1%, Avg loss: 0.411778 
+
+에폭 2: 학습 손실 0.424 | 테스트 손실 0.412 | 정확도 85.1%
+Test Error: 
+ Accuracy: 84.3%, Avg loss: 0.440061 
+
+에폭 3: 학습 손실 0.378 | 테스트 손실 0.440 | 정확도 84.3%
+Test Error: 
+ Accuracy: 85.5%, Avg loss: 0.401467 
+
+에폭 4: 학습 손실 0.347 | 테스트 손실 0.401 | 정확도 85.5%
+Test Error: 
+ Accuracy: 85.0%, Avg loss: 0.429829 
+
+에폭 5: 학습 손실 0.324 | 테스트 손실 0.430 | 정확도 85.0%
+Test Error: 
+ Accuracy: 86.4%, Avg loss: 0.371787 
+
+에폭 6: 학습 손실 0.308 | 테스트 손실 0.372 | 정확도 86.4%
+Test Error: 
+ Accuracy: 87.5%, Avg loss: 0.347324 
+
+에폭 7: 학습 손실 0.294 | 테스트 손실 0.347 | 정확도 87.5%
+Test Error: 
+ Accuracy: 84.4%, Avg loss: 0.394559 
+
+에폭 8: 학습 손실 0.280 | 테스트 손실 0.395 | 정확도 84.4%
+Test Error: 
+ Accuracy: 86.7%, Avg loss: 0.371352 
+
+에폭 9: 학습 손실 0.268 | 테스트 손실 0.371 | 정확도 86.7%
+Test Error: 
+ Accuracy: 88.0%, Avg loss: 0.331280 
+
+에폭 10: 학습 손실 0.259 | 테스트 손실 0.331 | 정확도 88.0%
+Test Error: 
+ Accuracy: 88.1%, Avg loss: 0.327965 
+
+에폭 11: 학습 손실 0.249 | 테스트 손실 0.328 | 정확도 88.1%
+Test Error: 
+ Accuracy: 87.5%, Avg loss: 0.343993 
+
+에폭 12: 학습 손실 0.242 | 테스트 손실 0.344 | 정확도 87.5%
+Test Error: 
+ Accuracy: 88.3%, Avg loss: 0.326465 
+
+에폭 13: 학습 손실 0.235 | 테스트 손실 0.326 | 정확도 88.3%
+Test Error: 
+ Accuracy: 88.4%, Avg loss: 0.323995 
+
+에폭 14: 학습 손실 0.227 | 테스트 손실 0.324 | 정확도 88.4%
+Test Error: 
+ Accuracy: 87.4%, Avg loss: 0.341059 
+
+에폭 15: 학습 손실 0.220 | 테스트 손실 0.341 | 정확도 87.4%
+Test Error: 
+ Accuracy: 88.2%, Avg loss: 0.330567 
+
+에폭 16: 학습 손실 0.212 | 테스트 손실 0.331 | 정확도 88.2%
+Test Error: 
+ Accuracy: 87.8%, Avg loss: 0.352445 
+
+에폭 17: 학습 손실 0.207 | 테스트 손실 0.352 | 정확도 87.8%
+Test Error: 
+ Accuracy: 88.5%, Avg loss: 0.329162 
+
+에폭 18: 학습 손실 0.199 | 테스트 손실 0.329 | 정확도 88.5%
+Test Error: 
+ Accuracy: 88.8%, Avg loss: 0.323408 
+
+에폭 19: 학습 손실 0.193 | 테스트 손실 0.323 | 정확도 88.8%
+Test Error: 
+ Accuracy: 88.0%, Avg loss: 0.343943 
+
+에폭 20: 학습 손실 0.186 | 테스트 손실 0.344 | 정확도 88.0%
+Test Error: 
+ Accuracy: 88.0%, Avg loss: 0.343943 
+
+불러온 모델 정확도(%): 88.0

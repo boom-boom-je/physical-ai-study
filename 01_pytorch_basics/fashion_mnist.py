@@ -101,37 +101,82 @@ pre_loss += loss_fn(logits, y).item()
 print("학습 전 손실:", pre_loss)
 
 # ② 옵티마이저
-learning_rate = 1e-3
+learning_rate = 0.1
 optimizer = torch.optim.SGD(model.parameters(), lr=learning_rate)
 
-# ③ 한 에폭 학습
-model.train()
-for i, (X, y) in enumerate(train_dataloader):
-    # (A) GPU로 옮기기
-    X = X.to(device)
-    y = y.to(device)
+# ① test_loop 함수
+def test_loop(dataloader, model, loss_fn):
+    model.eval()
+    size = len(dataloader.dataset)
+    num_batches = len(dataloader)
+    test_loss, correct = 0, 0
 
-    # (B) 학습 5단계
-    pred = model(X)
-    loss = loss_fn(pred, y)
-    loss.backward()
-    optimizer.step()
-    optimizer.zero_grad()
+    with torch.no_grad():
+        for X, y in dataloader:
+            X = X.to(device)
+            y = y.to(device)
+            pred = model(X)
+            test_loss += loss_fn(pred, y).item()
+            correct += (pred.argmax(1) == y).type(torch.float).sum().item()
 
-    # (C) 100묶음마다 출력
-    if i % 100 == 0:
-        print(i, round(loss.item(), 4))
+    test_loss /= num_batches
+    correct /= size
+    print(f"Test Error: \n Accuracy: {(100*correct):>0.1f}%, Avg loss: {test_loss:>8f} \n")
+    return test_loss, correct
 
-# ④ 학습 후 정확도
-# 테스트 묶음 하나 꺼내기
-X, y = next(iter(test_dataloader))
+# ② train_loop 함수
+def train_loop(dataloader, model, loss_fn, optimizer):
+    model.train()
+    total_loss = 0
+    for batch, (X, y) in enumerate(dataloader):
+        X = X.to(device)
+        y = y.to(device)
+        num_batches = len(dataloader)
+        pred = model(X)
+        loss = loss_fn(pred, y)
 
-# GPU로 옮기기
-X = X.to(device)
-y = y.to(device)
+        loss.backward()
+        optimizer.step()
+        optimizer.zero_grad()
+        total_loss += loss.item()
+    return total_loss / num_batches
 
-# 점수 → 예측 번호 → 맞힌 비율
-test_logits = model(X)
-test_pred = test_logits.argmax(dim=1)
-test_acc = (test_pred == y).float().mean().item()
-print("학습 후 정확도(%):", test_acc * 100)
+# ③ 에폭 반복
+epochs = 20
+train_losses, test_losses, test_accs = [], [], []
+for t in range(epochs):
+    train_loss = train_loop(train_dataloader, model, loss_fn, optimizer)
+    test_loss, test_acc = test_loop(test_dataloader, model, loss_fn)
+    train_losses.append(train_loss)
+    test_losses.append(test_loss)
+    test_accs.append(test_acc)
+    print(f"에폭 {t+1}: 학습 손실 {train_loss:.3f} | 테스트 손실 {test_loss:.3f} | 정확도 {test_acc*100:.1f}%")
+
+# ① 학습 곡선
+import os
+os.makedirs("01_pytorch_basics/results", exist_ok=True)
+x = list(range(1, epochs + 1))
+plt.plot(x, train_losses, label="train_losses")
+plt.plot(x, test_losses, label="test_losses")
+plt.xlabel("epochs")
+plt.ylabel("loss")
+plt.legend()
+plt.savefig(f"01_pytorch_basics/results/loss_lr{learning_rate}.png")
+plt.close()
+
+plt.plot(x, test_accs, label="test_accuracy")
+plt.xlabel("epoch")
+plt.ylabel("test_accuracy")
+plt.legend()
+plt.savefig(f"01_pytorch_basics/results/acc_lr{learning_rate}.png")
+plt.close()
+
+# ④ 저장과 불러오기
+os.makedirs("01_pytorch_basics/models", exist_ok=True)
+save_path = f"01_pytorch_basics/models/fashion_mnist_lr{learning_rate}.pt"
+torch.save(model.state_dict(), save_path)
+
+new_model = NeuralNetwork().to(device)
+new_model.load_state_dict(torch.load(save_path, weights_only=True))
+new_loss, new_acc = test_loop(test_dataloader, new_model, loss_fn)
+print("불러온 모델 정확도(%):", new_acc * 100)

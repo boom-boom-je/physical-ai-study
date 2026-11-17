@@ -1,0 +1,7 @@
+config,seed,episodes,return_mean,return_std,distance_mean,flip_fraction_max,fail_rate,success
+m1_sb3_default,0,100,1516.4,808.2,91.3,0.986,1.0,False
+m1_sb3_default,1,100,1648.8,283.5,98.4,0.986,1.0,False
+m1_sb3_default,2,100,1988.5,30.4,116.4,0.988,1.0,False
+m1_zoo,0,100,5713.6,2298.1,299.4,0.0,0.04,True
+m1_zoo,1,100,6333.9,163.5,332.5,0.0,0.0,True
+m1_zoo,2,100,5441.4,1766.2,286.0,0.975,0.09,False

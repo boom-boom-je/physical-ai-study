@@ -1,0 +1,42 @@
+# P1-M1 기준 정책 (2/2): RL Baselines3 Zoo 튜닝값
+# 출처: https://github.com/DLR-RM/rl-baselines3-zoo/blob/master/hyperparams/ppo.yml 의 HalfCheetah-v4 항목
+# (Zoo에는 v5 항목이 없다. v4와 v5는 같은 치타 모델이라 v4 값을 그대로 쓴다.
+#  Zoo의 학습량은 100만 스텝이지만, 이 실험은 두 설정 모두 200만 스텝으로 맞춘다.)
+name: m1_zoo
+description: "RL Zoo 튜닝값"
+plot_label: "RL Zoo tuned"
+env_id: HalfCheetah-v5
+total_timesteps: 2000000
+seeds: [0, 1, 2]
+
+normalize: true                 # Zoo도 normalize: true
+
+ppo:
+  n_steps: 512
+  batch_size: 64
+  gamma: 0.98
+  learning_rate: 2.0633e-05
+  ent_coef: 0.000401762
+  clip_range: 0.1
+  n_epochs: 20
+  gae_lambda: 0.92
+  max_grad_norm: 0.8
+  vf_coef: 0.58096
+  policy_kwargs:
+    log_std_init: -2            # 행동 표준편차를 작게(e^-2 ≈ 0.14) 시작
+    ortho_init: false
+    activation_fn: relu
+    net_arch:
+      pi: [256, 256]            # 정책 신경망
+      vf: [256, 256]            # 가치 신경망
+
+eval:
+  freq: 10000
+  episodes: 5
+  final_episodes: 10
+
+success_return: 1000
+
+gif:
+  steps: 200
+  size: 240

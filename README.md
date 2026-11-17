@@ -12,9 +12,9 @@ PyTorch와 강화학습 알고리즘을 직접 구현하며 기초를 쌓고, Mu
 
 ## 최신 결과
 <!-- 산출물이 나올 때마다 가장 최근 것 하나로 바꾼다: 그림(GIF·그래프) 한 장 + 한 줄 설명 + 해당 폴더 링크 -->
-![FashionMNIST 학습 곡선 (학습률 0.1, 20에폭)](01_pytorch_basics/results/loss_lr0.1.png)
+![P1-M1 기준 정책 주행 (HalfCheetah, SB3 PPO)](projects/p1_physics_robustness/results/m1_baseline/gifs/m1_zoo_seed1.gif)
 
-**S1 · 직접 짠 학습 루프 (FashionMNIST):** 학습률 0.1로 20에폭 학습해 테스트 정확도 88.0%를 얻었습니다(학습 전 약 10%). 학습 손실은 끝까지 줄었지만 테스트 손실은 10에폭 이후 더 내려가지 않아, 과적합이 시작되는 지점을 학습 곡선으로 확인했습니다. → [`01_pytorch_basics/`](01_pytorch_basics/)
+**P1-M1 · 기준 정책 (HalfCheetah-v5, SB3 PPO):** 기본 물리 값에서 시드 3개를 200만 스텝씩 학습해, 바로 선 채 초당 약 6m로 달리는 정책을 얻었습니다(100회 평가 평균 5830 ± 374). 같은 보상인데 SB3 기본 설정은 세 시드 모두 몸을 뒤집은 채 달려서, 자세를 확인하는 기준으로 걸러 냈습니다. 다음 단계(M2)에서는 이 정책을 마찰·질량이 바뀐 환경에서 평가합니다. → [`projects/p1_physics_robustness/`](projects/p1_physics_robustness/)
 
 ## 진행 현황
 진행 기록은 `jay-study` 브랜치에 쌓이고, `main`은 학습 시작 전 초기 상태입니다.
@@ -25,7 +25,7 @@ PyTorch와 강화학습 알고리즘을 직접 구현하며 기초를 쌓고, Mu
 | S1 | PyTorch 기초 | ~11/15 | ✅ |
 | S2 | 강화학습 기초 (REINFORCE) | 11/16~12/6 | 🟨 |
 | S3 | Actor-Critic, PPO 직접 구현 | 12/7~12/31 | ⬜ |
-| P1-M1 | 기준 정책 (HalfCheetah + PPO) | 11/16~11/29 | 🟨 |
+| P1-M1 | 기준 정책 (HalfCheetah + PPO) | 11/16~11/29 | ✅ |
 | P1-M2 | 물리 값 변화 견고성 평가 | 11/30~12/13 | ⬜ |
 | P1-M3 | 도메인 랜덤화 비교 | 12/14~12/27 | ⬜ |
 | P1-M4 | 정리·공개 | 12/28~12/31 | ⬜ |

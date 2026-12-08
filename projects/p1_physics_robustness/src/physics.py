@@ -8,8 +8,12 @@
   (같은 모양에 밀도만 바뀐 물체). 바꾼 뒤 mj_setConst로, 질량에 따라 미리 계산해 두는 값들을 다시 계산한다.
 - 모델의 값은 reset으로 되돌아가지 않으므로, 환경을 만든 직후 한 번만 바꾸면 된다.
   처음 부를 때 원래 값을 저장해 두고 항상 원래 값 × 배율로 정하므로, 여러 번 불러도 배율이 겹치지 않는다.
+
+M3: PhysicsRandomization은 에피소드마다(reset할 때) 배율을 무작위로 뽑아 바꾼다 (도메인 랜덤화).
 """
+import gymnasium as gym
 import mujoco
+import numpy as np
 
 MASS_MODES = ("density", "mass_only")
 
@@ -40,3 +44,25 @@ def apply_physics(env, friction_scale=1.0, mass_scale=1.0, mass_mode="density"):
     model.body_inertia[:] = default["inertia"] * (mass_scale if mass_mode == "density" else 1.0)
     mujoco.mj_setConst(model, data)       # 질량에 따라 미리 계산해 두는 값(몸체별 누적 질량 등)을 다시 계산
     return dict(friction=float(model.geom_friction[0, 0]), total_mass=float(model.body_mass.sum()))
+
+
+class PhysicsRandomization(gym.Wrapper):
+    """도메인 랜덤화: 에피소드를 시작할 때마다 마찰·질량 배율을 범위 안에서 균등하게 뽑아 바꾼다.
+
+    정책은 뽑힌 값을 모른다 (관측에 넣지 않는다). 뽑힌 값은 reset이 돌려주는 info["physics"]에 남긴다.
+    """
+
+    def __init__(self, env, friction, mass, mass_mode="density", seed=None):
+        super().__init__(env)
+        self.friction_range, self.mass_range, self.mass_mode = tuple(friction), tuple(mass), mass_mode
+        self.rng = np.random.default_rng(seed)
+        self.current = (1.0, 1.0)
+
+    def reset(self, **kwargs):
+        f = float(self.rng.uniform(*self.friction_range))
+        m = float(self.rng.uniform(*self.mass_range))
+        apply_physics(self.env, f, m, self.mass_mode)   # 새 물리를 먼저 정하고 시작 자세를 잡는다
+        self.current = (f, m)
+        obs, info = self.env.reset(**kwargs)
+        info["physics"] = self.current
+        return obs, info

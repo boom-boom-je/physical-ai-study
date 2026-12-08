@@ -61,7 +61,14 @@ def draw_boundary(ax, mask, **kw):
 BOUNDARY = dict(color=INK, linewidth=2.6, solid_capstyle="projecting")
 
 
-def draw(fig, ax, values, frictions, masses, cmap, vmax, collapsed, nominal, title, cbar_label):
+def draw_box(ax, i_f0, i_m0, i_f1, i_m1, **kw):
+    """칸 (i_f0, i_m0)부터 (i_f1, i_m1)까지를 감싸는 점선 사각형 (M3: 학습 범위 표시)."""
+    ax.add_patch(Rectangle((i_f0 + 0.04, i_m0 + 0.04), i_f1 - i_f0 + 0.92, i_m1 - i_m0 + 0.92, fill=False,
+                           edgecolor=INK2, linewidth=1.8, linestyle=(0, (4, 2)), **kw))
+
+
+def draw(fig, ax, values, frictions, masses, cmap, vmax, collapsed, nominal, title, cbar_label, box=None):
+    """nominal: 점선으로 표시할 기본 물리 칸 (질량 번호, 마찰 번호) 또는 None. box: draw_box에 넘길 범위 또는 None."""
     n_m, n_f = values.shape
     mesh = ax.pcolormesh(np.arange(n_f + 1), np.arange(n_m + 1), values, cmap=cmap, vmin=0, vmax=vmax,
                          edgecolors=SURFACE, linewidth=2)
@@ -71,7 +78,10 @@ def draw(fig, ax, values, frictions, masses, cmap, vmax, collapsed, nominal, tit
             ax.text(i_f + 0.5, i_m + 0.5, f"{v:.0f}", ha="center", va="center", fontsize=9,
                     color=text_color(cmap(min(v / vmax, 1.0))[:3]))
     draw_boundary(ax, collapsed, **BOUNDARY)
-    outline(ax, nominal[1], nominal[0], edgecolor=INK2, linewidth=1.6, linestyle=(0, (3, 2)))
+    if nominal is not None:
+        outline(ax, nominal[1], nominal[0], edgecolor=INK2, linewidth=1.6, linestyle=(0, (3, 2)))
+    if box is not None:
+        draw_box(ax, *box)
     ax.set_xticks(np.arange(n_f) + 0.5, [f"{f:g}" for f in frictions])
     ax.set_yticks(np.arange(n_m) + 0.5, [f"{m:g}" for m in masses])
     ax.set_xlabel("friction scale (base friction 0.4)", color=INK2)

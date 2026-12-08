@@ -21,6 +21,7 @@ def main():
     parser.add_argument("--seeds", nargs="+", type=int)
     parser.add_argument("--runs-dir")
     parser.add_argument("--results-dir", default=str(P1_DIR / "results" / "m1_baseline"))
+    parser.add_argument("--title", default="P1-M1: HalfCheetah-v5, SB3 PPO (mean ± std over seeds)")
     args = parser.parse_args()
 
     out_dir = Path(args.results_dir)
@@ -46,7 +47,7 @@ def main():
         plt.axhline(threshold, linestyle="--", color="gray", label=f"success threshold {threshold}")
     plt.xlabel("training steps (millions)")
     plt.ylabel("eval return (1000-step episode)")
-    plt.title("P1-M1: HalfCheetah-v5, SB3 PPO (mean ± std over seeds)")
+    plt.title(args.title)
     plt.legend()
     plt.grid(alpha=0.3)
     plt.tight_layout()

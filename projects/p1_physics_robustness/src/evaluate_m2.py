@@ -124,7 +124,7 @@ def main():
     collapsed_list = [f"마찰 {frictions[i_f]:g} · 질량 {masses[i_m]:g} ({ratio[i_f, i_m].mean() * 100:.0f}%)"
                       for i_m in range(len(masses)) for i_f in range(len(frictions)) if collapsed[i_f, i_m]]
     md = [
-        "# P1-M2 견고성 평가 결과",
+        f"# 견고성 평가 결과: {cfg['description']}",
         "",
         f"- 정책: `{cfg['policy_config']}` 시드 {seeds} (M1 학습 결과, 다시 학습하지 않음)",
         f"- 조건: 마찰 배율 {frictions} × 질량 배율 {masses} (질량은 관성 모멘트와 함께, `{cfg['mass_mode']}`)",
@@ -133,7 +133,7 @@ def main():
         f"- 실패: 점수 {success_return} 미만이거나 뒤집힌 스텝이 절반을 넘는 에피소드",
         f"- 급락: 시드 3개 평균 점수 비율이 {cfg['collapse_ratio'] * 100:.0f}% 미만",
         "",
-        "## 점수 비율 (기본 물리 = 100%, 시드 3개 평균 ± 표준편차)",
+        "## 점수 비율 (이 정책 자신의 기본 물리 점수 = 100%, 시드 3개 평균 ± 표준편차)",
         "",
         fmt_grid(ratio, frictions, masses,
                  lambda i_f, i_m: f"{'**' if collapsed[i_f, i_m] else ''}{ratio[i_f, i_m].mean() * 100:.0f} ± "

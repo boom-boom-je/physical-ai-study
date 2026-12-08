@@ -1,0 +1,19 @@
+# P1-M3 평가: 도메인 랜덤화 정책(m3_dr.yaml)을 M2와 같은 격자·횟수·시작 상태로 평가하고 M1 정책과 비교한다.
+# 조건은 결과를 보기 전에 정했다 (12/08, notes.md "3. M3 도메인 랜덤화"의 결정 기록).
+name: m3_domain_randomization
+description: "도메인 랜덤화 정책(마찰 0.5~1.5배, 질량 0.75~1.25배에서 학습)을 마찰 × 질량 격자에서 평가"
+policy_config: configs/m3_dr.yaml
+seeds: [0, 1, 2]
+
+# 격자와 평가 횟수는 M2(m2_robustness.yaml)와 같다
+friction_scales: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
+mass_scales: [0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
+mass_mode: density
+episodes_per_seed: 100
+collapse_ratio: 0.5
+workers: 6
+
+# 비교 (compare_m3.py)
+reference_results: results/m2_robustness   # M1 정책의 M2 평가 결과 (episodes.npz)
+reference_config: configs/m1_zoo.yaml
+win_margin: 10                              # 점수 차이(M1 기본 물리 점수 = 100%)가 +10%p 이상이면 이김, -10%p 이하면 짐, 그 사이는 비김

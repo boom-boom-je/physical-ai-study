@@ -9,6 +9,8 @@ from stable_baselines3.common.monitor import Monitor
 from stable_baselines3.common.vec_env import DummyVecEnv, VecNormalize
 from torch import nn
 
+from physics import PhysicsRandomization
+
 P1_DIR = Path(__file__).resolve().parents[1]      # projects/p1_physics_robustness
 ACTIVATIONS = {"relu": nn.ReLU, "tanh": nn.Tanh}
 M1_CONFIGS = ["configs/m1_sb3_default.yaml", "configs/m1_zoo.yaml"]
@@ -59,14 +61,18 @@ def wide_floor_xml():
     return str(out)
 
 
-def make_env_fn(env_id, seed, render_size=None):
+def make_env_fn(env_id, seed, render_size=None, randomization=None):
     def _init():
         kwargs = {}
         if render_size:   # GIF용: S0에서 쓴 따라가는 카메라
             kwargs = dict(render_mode="rgb_array", camera_name="track", width=render_size, height=render_size)
             if env_id.startswith("HalfCheetah"):
                 kwargs["xml_file"] = wide_floor_xml()
-        env = Monitor(gym.make(env_id, **kwargs))   # Monitor: 에피소드마다 원래 보상의 합을 기록 (평가 점수)
+        env = gym.make(env_id, **kwargs)
+        if randomization:   # M3 도메인 랜덤화: 에피소드마다 마찰·질량을 무작위로 (physics.py)
+            env = PhysicsRandomization(env, randomization["friction"], randomization["mass"],
+                                       randomization.get("mass_mode", "density"), seed=seed + 10_000)
+        env = Monitor(env)   # Monitor: 에피소드마다 원래 보상의 합을 기록 (평가 점수)
         env.action_space.seed(seed)
         return env
     return _init
@@ -78,8 +84,11 @@ def make_vec_env(cfg, seed, training, stats_path=None, render_size=None):
     - 학습용(training=True): 관측·보상 정규화 통계를 학습하면서 계속 갱신한다.
     - 평가용(training=False): 통계를 갱신하지 않고, 보상도 정규화하지 않는다 (원래 점수로 평가).
     - stats_path를 주면 학습 때 저장한 통계를 불러와 고정해서 쓴다.
+    - 설정에 domain_randomization이 있으면 학습용 환경에서만 물리 값을 에피소드마다 무작위로 바꾼다.
+      평가용 환경(학습 곡선용 평가 포함)은 기본 물리 그대로다.
     """
-    venv = DummyVecEnv([make_env_fn(cfg["env_id"], seed, render_size)])
+    randomization = cfg.get("domain_randomization") if training else None
+    venv = DummyVecEnv([make_env_fn(cfg["env_id"], seed, render_size, randomization)])
     venv.seed(seed)
     if not cfg.get("normalize", False):
         return venv

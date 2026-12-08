@@ -112,4 +112,94 @@ for episode in range(n_train_episodes):
 print("학습한 0번 칸 Q:", np.round(q_table[0], 3))
 print("학습한 10번 칸 Q:", np.round(q_table[10], 3))
 print("학습한 14번 칸 Q:", np.round(q_table[14], 3))
+
+# ===== 2-5: 평가와 정책 지도 =====
+def evaluate(env, q_table, n_episodes):
+    wins = 0
+    for _ in range(n_episodes):
+        state, info = env.reset()
+        episode_over = False
+        while not episode_over:
+            action = choose_action(q_table, state, 0.0)
+            state, reward, terminated, truncated, info = env.step(action)
+            wins += reward
+            episode_over = terminated or truncated
+    return wins / n_episodes * 100
+
+print("학습 후 성공률 (ε = 0):", evaluate(env, q_table, 100), "%")
+print("학습 전 성공률 (Q 표가 모두 0, ε = 0):", evaluate(env, np.zeros((n_states, n_actions)), 100), "%")
+
+# 정책 지도: 칸마다 Q가 가장 큰 행동을 화살표로
+desc = env.unwrapped.desc.flatten()
+nrow, ncol = env.unwrapped.nrow, env.unwrapped.ncol
+arrows = ["<", "v", ">", "^"]
+
+print("정책 지도:")
+for row in range(nrow):
+    line = ""
+    for col in range(ncol):
+        s = row * ncol + col
+        if desc[s] in (b"H", b"G"):
+            line += " " + desc[s].decode() + " "
+        else:
+            line += " " + arrows[np.argmax(q_table[s])] + " "
+    print(line)
+
+print("가치 지도 (칸마다 가장 큰 Q):")
+print(np.round(q_table.max(axis=1).reshape(nrow, ncol), 2))
+
+# ===== 2-6: 미끄러운 얼음 =====
+slip_env = gym.make("FrozenLake-v1", is_slippery=True)
+
+# (가) 미끄럽지 않은 얼음에서 배운 정책(q_table)을 그대로 미끄러운 얼음에서 평가
+slip_env.reset(seed=0)
+print("(가) 안 미끄러운 얼음에서 배운 정책 → 미끄러운 얼음:", evaluate(slip_env, q_table, 1000), "%")
+
+# 2-4의 학습 반복문을 함수로 묶는다: 환경과 설정만 바꿔 다시 쓸 수 있다 (수업 1 Q3)
+def train(env, n_episodes, alpha, gamma, decay_episodes, seed=0):
+    q = np.zeros((env.observation_space.n, env.action_space.n))
+    random.seed(seed)
+    env.reset(seed=seed)
+    for episode in range(n_episodes):
+        fraction = min(episode / decay_episodes, 1.0)
+        epsilon = min_epsilon + (max_epsilon - min_epsilon) * (1 - fraction)
+        state, info = env.reset()
+        episode_over = False
+        while not episode_over:
+            action = choose_action(q, state, epsilon)
+            next_state, reward, terminated, truncated, info = env.step(action)
+            if terminated:
+                td_target = reward
+            else:
+                td_target = reward + gamma * np.max(q[next_state])
+            q[state, action] += alpha * (td_target - q[state, action])
+            state = next_state
+            episode_over = terminated or truncated
+    return q
+
+# (나) 2-4와 같은 설정으로 미끄러운 얼음에서 처음부터 학습
+q_slip_same = train(slip_env, 5000, alpha=0.5, gamma=0.9, decay_episodes=2000)
+slip_env.reset(seed=0)
+print("(나) 같은 설정(α 0.5, γ 0.9, 5000번)으로 미끄러운 얼음에서 학습:", evaluate(slip_env, q_slip_same, 1000), "%")
+
+# (다) 미끄러운 얼음에 맞춘 설정으로 학습 (5초쯤 걸린다)
+q_slip = train(slip_env, 20000, alpha=0.1, gamma=0.99, decay_episodes=10000)
+slip_env.reset(seed=0)
+print("(다) 맞춘 설정(α 0.1, γ 0.99, 20000번)으로 미끄러운 얼음에서 학습:", evaluate(slip_env, q_slip, 1000), "%")
+
+# 정책 지도: 2-5의 코드를 함수로 묶은 것 (Q 표만 바꿔 다시 쓰려고)
+def print_policy(q):
+    for row in range(nrow):
+        line = ""
+        for col in range(ncol):
+            s = row * ncol + col
+            if desc[s] in (b"H", b"G"):
+                line += " " + desc[s].decode() + " "
+            else:
+                line += " " + arrows[np.argmax(q[s])] + " "
+        print(line)
+
+print("미끄러운 얼음에서 배운 정책 지도:")
+print_policy(q_slip)
+slip_env.close()
 env.close()

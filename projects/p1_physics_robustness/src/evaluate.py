@@ -25,10 +25,13 @@ def wrap_angle(a):
     return (a + math.pi) % (2 * math.pi) - math.pi
 
 
-def evaluate_run(cfg, seed, episodes, runs_dir=None):
+def evaluate_run(cfg, seed, episodes, runs_dir=None, env_hook=None):
+    """env_hook: 환경을 만든 직후, 첫 reset 전에 부를 함수 (M2에서 물리 값을 바꿀 때 쓴다)."""
     d = run_dir(cfg, seed, runs_dir)
     normalize = cfg.get("normalize", False)
     env = make_vec_env(cfg, seed + 2000, training=False, stats_path=d / "vecnormalize.pkl" if normalize else None)
+    if env_hook is not None:
+        env_hook(env)
     model = PPO.load(d / "model", device="cpu")
 
     returns, distances, flip_fracs = [], [], []

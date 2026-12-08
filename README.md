@@ -12,9 +12,9 @@ PyTorch와 강화학습 알고리즘을 직접 구현하며 기초를 쌓고, Mu
 
 ## 최신 결과
 <!-- 산출물이 나올 때마다 가장 최근 것 하나로 바꾼다: 그림(GIF·그래프) 한 장 + 한 줄 설명 + 해당 폴더 링크 -->
-![P1-M1 기준 정책 주행 (HalfCheetah, SB3 PPO)](projects/p1_physics_robustness/results/m1_baseline/gifs/m1_zoo_seed1.gif)
+![P1-M2 물리 값별 성능 히트맵 (HalfCheetah, SB3 PPO)](projects/p1_physics_robustness/results/m2_robustness/heatmap.png)
 
-**P1-M1 · 기준 정책 (HalfCheetah-v5, SB3 PPO):** 기본 물리 값에서 시드 3개를 200만 스텝씩 학습해, 바로 선 채 초당 약 6m로 달리는 정책을 얻었습니다(100회 평가 평균 5830 ± 374). 같은 보상인데 SB3 기본 설정은 세 시드 모두 몸을 뒤집은 채 달려서, 자세를 확인하는 기준으로 걸러 냈습니다. 다음 단계(M2)에서는 이 정책을 마찰·질량이 바뀐 환경에서 평가합니다. → [`projects/p1_physics_robustness/`](projects/p1_physics_robustness/)
+**P1-M2 · 물리 값이 바뀌면 (HalfCheetah-v5, SB3 PPO):** 기본 물리에서 학습한 정책을 다시 학습하지 않고, 마찰과 질량을 각각 0.25~2배로 바꾼 49개 조건에서 평가했습니다(조건당 300회). 마찰에는 강했지만(0.75~1.5배에서 기본 성능의 92~105%) 질량에는 약해서, 질량이 25%만 달라져도 점수가 기본의 51~62%로 떨어졌습니다. 가벼우면 뒤집히고 무거우면 느려지는 식으로 실패 방식도 달랐습니다. 다음 단계(M3)에서는 마찰·질량을 무작위로 바꿔 가며 다시 학습해 비교합니다. → [`projects/p1_physics_robustness/`](projects/p1_physics_robustness/)
 
 ## 진행 현황
 진행 기록은 `jay-study` 브랜치에 쌓이고, `main`은 학습 시작 전 초기 상태입니다.
@@ -26,7 +26,7 @@ PyTorch와 강화학습 알고리즘을 직접 구현하며 기초를 쌓고, Mu
 | S2 | 강화학습 기초 (REINFORCE) | 11/16~12/6 | 🟨 |
 | S3 | Actor-Critic, PPO 직접 구현 | 12/7~12/31 | ⬜ |
 | P1-M1 | 기준 정책 (HalfCheetah + PPO) | 11/16~11/29 | ✅ |
-| P1-M2 | 물리 값 변화 견고성 평가 | 11/30~12/13 | ⬜ |
+| P1-M2 | 물리 값 변화 견고성 평가 | 11/30~12/13 | ✅ |
 | P1-M3 | 도메인 랜덤화 비교 | 12/14~12/27 | ⬜ |
 | P1-M4 | 정리·공개 | 12/28~12/31 | ⬜ |
 | S4 | 로봇공학 기초 | 1월 | ⬜ |

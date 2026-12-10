@@ -12,6 +12,7 @@
 - comparison.md, comparison.csv: 영역별 요약, 칸마다 두 정책의 점수·실패율·차이·판정
 - dr_heatmap.png: DR 정책의 점수(M1 기본 = 100%)와 실패율. 점선 사각형이 학습 범위
 - difference.png: 차이(DR - M1) 히트맵. 파랑은 DR이 나음, 빨강은 M1이 나음
+- side_by_side.png: 두 정책의 점수 히트맵을 같은 기준·같은 색 범위로 나란히 (P1 보고서의 대표 그림)
 """
 import argparse
 import csv
@@ -221,7 +222,30 @@ def main():
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.savefig(out_dir / "difference.png", dpi=130, facecolor=SURFACE)
     plt.close(fig)
-    print(f"saved comparison.md/csv, dr_heatmap.png, difference.png -> {out_dir}", flush=True)
+
+    # ③ 나란히: 두 정책의 점수 (같은 기준, 같은 색 범위). 점선은 각 정책이 학습할 때 겪은 물리
+    fig, axes = plt.subplots(1, 2, figsize=(13, 6.2), facecolor=SURFACE)
+    for ax in axes:
+        ax.set_facecolor(SURFACE)
+    blue = LinearSegmentedColormap.from_list("blue", BLUE)
+    draw(fig, axes[0], m1.T, fr, ms, blue, vmax, (m1 < cfg["collapse_ratio"] * 100).T, (i_m1, i_f1),
+         "M1: trained on base physics only", "score (% of M1 base physics)")
+    draw(fig, axes[1], m2.T, fr, ms, blue, vmax, collapsed, None,
+         "DR: friction and mass randomized in training", "score (% of M1 base physics)", box=box)
+    fig.suptitle("P1: score under changed friction and mass, before and after domain randomization",
+                 color=INK, fontsize=13, x=0.02, ha="left")
+    handles = [Line2D([0], [0], label=f"collapse boundary (score {cfg['collapse_ratio'] * 100:.0f}% of M1 base)",
+                      **BOUNDARY),
+               Patch(facecolor="none", edgecolor=INK2, linewidth=1.8, linestyle="--",
+                     label="physics seen in training")]
+    fig.legend(handles=handles, loc="upper right", bbox_to_anchor=(0.985, 0.985), ncol=2, frameon=False,
+               labelcolor=INK2, handlelength=2.4)
+    fig.text(0.02, 0.012, "HalfCheetah-v5, SB3 PPO. Each cell: mean of 3 seeds x 100 episodes, same start states. "
+             "100% = M1 score on base physics", color=INK2, fontsize=8)
+    fig.tight_layout(rect=(0, 0.05, 1, 0.92))
+    fig.savefig(out_dir / "side_by_side.png", dpi=130, facecolor=SURFACE)
+    plt.close(fig)
+    print(f"saved comparison.md/csv, dr_heatmap.png, difference.png, side_by_side.png -> {out_dir}", flush=True)
 
 
 if __name__ == "__main__":

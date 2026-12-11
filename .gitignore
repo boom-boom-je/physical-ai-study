@@ -27,6 +27,9 @@ data/
 # 논문 원문 PDF (저작권 문제로 공개 저장소에 올리지 않음)
 papers/pdfs/
 
+# 단계별 총정리 PDF와 그 원본 (로컬에서만 보관)
+docs/stage_pdf/
+
 # OS
 Thumbs.db
 desktop.ini

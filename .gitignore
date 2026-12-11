@@ -24,6 +24,9 @@ MUJOCO_LOG.TXT
 # 데이터셋
 data/
 
+# 논문 원문 PDF (저작권 문제로 공개 저장소에 올리지 않음)
+papers/pdfs/
+
 # OS
 Thumbs.db
 desktop.ini

@@ -30,6 +30,9 @@ papers/pdfs/
 # 단계별 총정리 PDF와 그 원본 (로컬에서만 보관)
 docs/stage_pdf/
 
+# CV (개인 정보, 로컬에서만 보관)
+docs/cv/
+
 # OS
 Thumbs.db
 desktop.ini

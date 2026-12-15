@@ -7,7 +7,7 @@
 
 ## 2026-W51 (12/14 ~ 12/20) — 논문 읽기, S3 Actor-Critic 시작
 
-- 한 것: 논문 노트 2편. ① 4족 보행 넘어짐 예측(KSME 2026 초록. 비대칭 actor-critic 초록·Robotic World Model과 함께 읽음): P1의 뒤집힘과 연결. ② 쿼드로터 트랜스포머 동역학 모델(Applied Soft Computing. 지연 피드백 강화학습 BPQL·DHRL과 함께 읽음): 적은 실제 데이터로 동역학 모델을 미세조정하는 흐름을 보고, MLP·GRU 동역학 모델이 정책 학습에 실패한 결과(표 4)를 P2-M5 설계에 반영할 점으로 정리. S3 수업 1: REINFORCE에 critic V(s)를 붙인 Actor-Critic을 직접 구현해 CartPole 학습(`actor_critic_cartpole.py`, 시드 0 평가 449.8 ± 69.5). detach한 어드밴티지로 critic 손실을 만들면 에러 없이 critic이 학습되지 않는 것을 확인했고(시작 상태 V −0.1 → 고친 뒤 91.2), critic 손실이 중간에 커지는 이유(목표 G가 커짐, 목표 대비 오차는 0.61 → 0.08로 감소)와 시간 제한 때문에 V(s)가 남은 시간을 모르는 한계(남은 1스텝에서 실제 G 1.0, V 61.5)를 측정
+- 한 것: 논문 노트 2편. ① 4족 보행 넘어짐 예측(KSME 2026 초록. 비대칭 actor-critic 초록·Robotic World Model과 함께 읽음): P1의 뒤집힘과 연결. ② 쿼드로터 트랜스포머 동역학 모델(Applied Soft Computing. 지연 피드백 강화학습 BPQL·DHRL과 함께 읽음): 적은 실제 데이터로 동역학 모델을 미세조정하는 흐름을 보고, MLP·GRU 동역학 모델이 정책 학습에 실패한 결과(표 4)를 P2-M5 설계에 반영할 점으로 정리. S3 수업 1: REINFORCE에 critic V(s)를 붙인 Actor-Critic을 직접 구현해 CartPole 학습(`actor_critic_cartpole.py`, 시드 0 평가 449.8 ± 69.5). detach한 어드밴티지로 critic 손실을 만들면 에러 없이 critic이 학습되지 않는 것을 확인했고(시작 상태 V −0.1 → 고친 뒤 91.2), critic 손실이 중간에 커지는 이유(목표 G가 커짐, 목표 대비 오차는 0.61 → 0.08로 감소)와 시간 제한 때문에 V(s)가 남은 시간을 모르는 한계(남은 1스텝에서 실제 G 1.0, V 61.5)를 측정. S3 수업 1-3: REINFORCE 두 가지와 Actor-Critic 두 가지를 시드 3개로 비교(`actor_critic_vs_reinforce.py`). 마지막 평가는 반환 정규화 REINFORCE가 500.0 ± 0.0으로 가장 좋았지만, 학습 중 평균 반환은 Actor-Critic이 가장 빨리 올랐다(201–300 에피소드 446 대 363). 에피소드 하나 안에서 어드밴티지를 정규화하면 "에피소드가 통째로 예상보다 좋았다"는 신호(학습 중 에피소드의 81~97%에서 평균 A > 0)가 지워져 오히려 느려졌다(337)
 
 ---
 

@@ -24,6 +24,8 @@
 ## 산출물
 논문당 한 파일: `YYYY_저자_키워드.md` (예: `2021_kumar_rma.md`). 형식은 `_template.md`.
 
+원문·요약 PDF 같은 자료는 연구실별 폴더(`papers/<학교>/<연구실>/`)나 `papers/general/`에 두고 git에서 제외한다. 공개되는 것은 이 README, `_template.md`, 노트(`YYYY_*.md`)뿐이다 (`.gitignore`).
+
 ## 과제
 Claude가 `_template.md`를 복사해 `YYYY_저자_키워드.md`를 만들고, 제목·링크와 맨 위 과제 줄만 채운다. 나머지는 내가 쓴다.
 ```

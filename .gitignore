@@ -34,6 +34,9 @@ papers/*
 # 단계별 총정리 PDF와 그 원본 (로컬에서만 보관)
 docs/stage_pdf/
 
+# 수학 복습 PDF의 원본 HTML·그림·빌드 스크립트 (PDF만 공개)
+math/pdfs/src/
+
 # CV (개인 정보, 로컬에서만 보관)
 docs/cv/
 

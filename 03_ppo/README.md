@@ -1,4 +1,4 @@
-# S3 · Actor-Critic과 PPO (12/7 ~ 12/31, 약 22시간)
+# S3 · Actor-Critic과 PPO (12/7 ~ 1월 중순, 약 22시간)
 
 > 튜터 모드: `ppo_from_scratch.py`는 내가 직접 쓴다. 면담에서 "PPO가 왜 이렇게 동작하나요?"에 답할 수 있어야 한다.
 
@@ -23,7 +23,10 @@ Actor-Critic, 어드밴티지(Advantage), GAE, PPO의 클리핑 목적함수, �
 - [ ] `/quiz` 1회 후 빠진 부분을 "내 답"에 보완
 - [ ] `KEYWORD.md`: S3 핵심 개념 정리 (면담·복습용)
 
-일정이 밀리면 연속 행동 확장은 1월 초로 넘긴다 (Project 1 우선).
+연속 행동 확장(HalfCheetah)은 1월 둘째 주에 한다 (기간을 12/31에서 1월 중순으로 조정).
+
+## 더 해 볼 것 (선택)
+- SAC(Soft Actor-Critic) 개념을 익히고, SB3 SAC로 HalfCheetah를 한 번 학습해 PPO와 비교한다. 경험을 버퍼에 모아 여러 번 쓰는 off-policy actor-critic이다 (`papers/` 순서표의 SAC).
 
 ## 설명해 보기 (면담 대비)
 1. 클리핑 범위 ε를 크게/작게 하면 학습이 어떻게 달라지나?

@@ -7,7 +7,7 @@
 가상 환경에서 학습한 로봇이 현실에 투입된 뒤, 마찰·질량·지형 같은 물리적 특성을 스스로 추정하고 내부의 세계 모델을 빠르게 고쳐가며 적응하는 연구.
 키워드: Sim-to-Real, Online Adaptation (RMA), System Identification, Model-based RL / World Model, Domain Randomization.
 
-계획에서 다루는 범위: 물리 값 견고성(P1) → 물리 값 추정·적응(P2) → 거친 지형 보행(S5). 세계 모델은 1월 말까지 논문으로 먼저 다루고, 그 뒤 P2에 작은 마일스톤(M5)으로 추가한다. 실물 로봇은 프리랩이 확정된 뒤 P3(조건부)에서 다룬다.
+계획에서 다루는 범위: 물리 값 견고성(P1) → 물리 값 추정·적응(P2) → 거친 지형 보행(S5). 세계 모델은 Nagabandi 2019를 읽은 뒤 2월에 P2의 마일스톤(M5, 동역학 모델 미세조정)으로 다룬다. 실물 로봇은 프리랩이 확정된 뒤 P3(조건부)에서 다룬다.
 
 ## 가장 중요한 규칙: 튜터 모드
 이 저장소의 목적은 결과물이 아니라 **내가 할 수 있게 되는 것**이다. 면담에서 내 코드를 직접 설명할 수 있어야 한다.
@@ -29,11 +29,11 @@
 | S0 환경 세팅 | `00_setup/` | 11/2~11/8 | 설치 완료, HalfCheetah 랜덤 에이전트 GIF |
 | S1 PyTorch 기초 | `01_pytorch_basics/` | ~11/15 | 직접 짠 학습 루프(FashionMNIST), MLP 회귀 |
 | S2 강화학습 기초 | `02_rl_basics/` | 11/16~12/6 | REINFORCE 직접 구현(CartPole) |
-| S3 Actor-Critic·PPO | `03_ppo/` | 12/7~12/31 | `ppo_from_scratch.py`(이산 → 연속 행동), SB3 비교, PPO 한 페이지 설명 |
+| S3 Actor-Critic·PPO | `03_ppo/` | 12/7~1월 중순 | `ppo_from_scratch.py`(이산 → 연속 행동), SB3 비교, PPO 한 페이지 설명 |
 | S4 로봇공학 기초 | `04_robotics/` | 1월 | 2링크 순기구학, PD 제어, MJCF 물리 파라미터 노트 |
-| S5 Isaac Lab | `05_isaaclab/` | 2월 | 보행 정책 영상(평지·거친 지형), 랜덤화 전후 비교 |
-| P1 물리 값 견고성 | `projects/p1_physics_robustness/` | 11/16~12/31 | 히트맵, 도메인 랜덤화 비교, 결과 README |
-| P2 적응 모듈 | `projects/p2_adaptation/` | 1~2월 | 4개 정책 비교, 4쪽 보고서, (추가 예정) M5 세계 모델 |
+| S5 Isaac Lab | `05_isaaclab/` | 미정 | 보행 정책 영상(평지·거친 지형), 랜덤화 전후 비교 |
+| P1 물리 값 견고성 | `projects/p1_physics_robustness/` | 11/16~12/10 | 히트맵, 도메인 랜덤화 비교, 결과 README |
+| P2 적응 모듈 | `projects/p2_adaptation/` | 1월 중순~2월 | 4개 정책 비교, M5 동역학 모델 미세조정, 4쪽 보고서 |
 | P3 하드웨어 (조건부) | 결정되면 `projects/p3_hardware/` | 프리랩 확정 후 | 실물·시뮬레이션 궤적 비교, 마찰·감쇠 값 맞추기 |
 
 ## 수업 흐름: 수학·논문 과제
